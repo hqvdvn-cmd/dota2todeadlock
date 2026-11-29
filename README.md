@@ -2,31 +2,32 @@
 
 # Dota 2 → Deadlock
 
-[GameBanana](https://gamebanana.com/mods/729017) · [GitHub release](https://github.com/hqvdvn-cmd/dota2todeadlock/releases/tag/v27)
+[GameBanana](https://gamebanana.com/mods/729017) · [GitHub release](https://github.com/hqvdvn-cmd/dota2todeadlock/releases/tag/v28)
 
-Dota 2 item and ability icons for Deadlock, with Counterspell, Refresher, Shiva and Pavise effects.
+Replaces Deadlock item and ability icons with Dota 2 icons and adds Dota 2 spell effects for several active and passive items.
 
-The icons are chosen for similar effects. Items with several bonuses can combine two or three Dota images, and stronger bonuses use gold or red variants. Item names, prices and stats stay as they are in Deadlock.
+Icons are picked to match what the Deadlock item does. Multi-stat items combine two or three Dota icons, with gold and red tints for higher tiers. Active-item icons on the HUD scale to fill the full circle. Item names, prices, and stats stay stock Deadlock.
 
-Included effects:
+Effects in this pack:
 
 - Counterspell: Anti-Mage’s shell.
 - Refresher: the green Dota spiral.
-- Cold Front: Shiva’s wave. Arctic Blast uses a red wave and Frostbite crystals.
-- Barriers: Pavise shells, with cyan, gold and red variants. This also affects shared barriers from hero abilities.
+- Cold Front and Arctic Blast: blue Shiva’s Guard wave on Cold Front; red wave and Frostbite crystals on Arctic Blast.
+- Barriers: cyan, gold, and red Pavise shells (also applies to shared barriers from hero abilities).
+- Unstoppable, Metal Skin, and Return Fire (first pass): Black King Bar golden swirl and overhead shield, Ghost Scepter green mist and glow, and Blade Mail dark aura and spikes. These three effects aren’t final yet and will be tuned further.
 
-Character skins and voices aren’t part of this pack.
+No hero skins or voice lines are in this pack.
 
 ## Download
 
-Download **dota2-to-deadlock-v27-dmm.zip** from the [V27 release](https://github.com/hqvdvn-cmd/dota2todeadlock/releases/tag/v27). Close Deadlock, disable the old version, import the ZIP into your mod manager and enable all five components. GameBanana also has one-click install buttons.
+Grab **dota2-to-deadlock-v28-dmm.zip** from the [V28 release](https://github.com/hqvdvn-cmd/dota2todeadlock/releases/tag/v28). Close Deadlock, disable any older copy of this mod, import the ZIP into your mod manager, and enable all six components. One-click install buttons are also on GameBanana.
 
 ## Manual installation
 
 1. Close Deadlock and your mod manager. Back up `game/citadel/gameinfo.gi` and any older files from this mod.
-2. In Steam, open Deadlock → Properties → Installed Files → Browse, then open `game/citadel`.
-3. Copy the five VPK files into `game/citadel/addons`. In the full repository ZIP they are in `packages`; in the V27 release archive they are at the archive root. Do not overwrite another mod’s files.
-4. In `gameinfo.gi`, find `FileSystem` → `SearchPaths`. Place `Game citadel/addons` above `Game citadel`. Keep the existing game/language paths and make sure these entries are present:
+2. In Steam, open Deadlock → Properties → Installed Files → Browse, then go to `game/citadel`.
+3. Copy the six VPK files into `game/citadel/addons`. In the full repo ZIP they sit in `packages/`; in the V28 release ZIP they are at the archive root. Don’t overwrite files from other mods.
+4. Open `gameinfo.gi`, find `FileSystem` → `SearchPaths`, and put `Game citadel/addons` above `Game citadel`. Keep your existing game and language lines, and check that these entries exist:
 
 ```text
 Game  citadel/addons
@@ -36,22 +37,22 @@ Mod   core
 Write core
 ```
 
-To update, remove only the previous copy of this pack before copying the new files. To uninstall, remove this pack’s five VPKs after checking [SHA256SUMS.txt](SHA256SUMS.txt). Keep other files in `addons`.
+When updating, remove the older VPKs from this mod before copying the new ones. To uninstall, delete only these six VPKs after checking [SHA256SUMS.txt](SHA256SUMS.txt), and leave the rest of `addons` alone.
 
 ### Optional Python installer
 
-The GitHub ZIP also has an installer that checks the current native ability resource and backs up configuration changes. Python 3.10+ is required. Replace the game path with yours:
+The GitHub repo ZIP includes a script that checks your stock `scripts/abilities.vdata_c` hash before touching anything and backs up `gameinfo.gi`. Needs Python 3.10+. Swap in your own game path:
 
 ```powershell
 python scripts/manage.py install --game-dir "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel" --enable-addons --apply
 python scripts/manage.py launch --game-dir "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel" --apply
 ```
 
-For removal, use `uninstall` instead of `install` and omit `--enable-addons`, from the same extracted folder. Keep `.local/backups`.
+To uninstall, run `uninstall` instead of `install` without `--enable-addons` from the same folder. Keep `.local/backups`.
 
 ## Screenshots
 
-Current V27 shop icons, supplied by the mod’s owner.
+Shop icons from V27 (icon artwork didn’t change in V28):
 
 ![800 souls](assets/demo/v27/items-800.png)
 
@@ -61,8 +62,8 @@ Current V27 shop icons, supplied by the mod’s owner.
 
 ![6400 souls](assets/demo/v27/items-6400.png)
 
-The [item table](docs/ITEMS.md) lists each replacement. [Earlier effect screenshots and video](assets/demo/README.md) are from V19.
+Full icon mapping is in [docs/ITEMS.md](docs/ITEMS.md). Older effect clips and screenshots are in [assets/demo/README.md](assets/demo/README.md) (from V19).
 
-V27 includes the startup fix for the October 30 update (client6833). Future game patches may need another update. If something breaks, include the item name and a screenshot or clip in your report.
+V28 is rebuilt for the November 27 Deadlock patch (client6882, Steam build 26986979). Future Deadlock balance patches will likely need another rebuild of `pak09_dir.vpk`. If an icon or effect breaks, include the item name and a screenshot or clip.
 
 Original artwork and effects: Valve. [Credits and AI usage](CREDITS.md).

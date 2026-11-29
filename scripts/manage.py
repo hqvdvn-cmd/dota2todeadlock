@@ -135,9 +135,9 @@ def run(game_dir, *, apply=False, uninstall=False, enable_addons=False,
     compatibility = None if uninstall else check_native_abilities(game, manifest)
     packages = manifest["packages"]
     names = [p["file"] for p in packages]
-    expected = {f"pak{i:02}_dir.vpk" for i in range(6, 11)}
+    expected = {f"pak{i:02}_dir.vpk" for i in range(6, 12)}
     if set(names) != expected or len(names) != len(expected):
-        raise RuntimeError("Manifest must contain exactly pak06 through pak10")
+        raise RuntimeError("Manifest must contain exactly pak06 through pak11")
     planned = []
     for item in packages:
         name, digest = item["file"], item["sha256"].lower()

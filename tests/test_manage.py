@@ -29,7 +29,7 @@ class InstallTests(unittest.TestCase):
         (self.addons / "pak01_dir.vpk").write_bytes(b"other-mod")
         (self.addons / ".dmm.json").write_bytes(b"other-config")
         packages = []
-        for i in range(6, 11):
+        for i in range(6, 12):
             name = f"pak{i:02}_dir.vpk"
             payload = f"payload-{i}".encode()
             (self.repo / "packages" / name).write_bytes(payload)
@@ -102,10 +102,10 @@ class InstallTests(unittest.TestCase):
 
     def test_install_uninstall_preserves_other_mods_and_backups(self):
         installed = self.run_mod(apply=True)
-        self.assertEqual(len(installed["changed"]), 5)
+        self.assertEqual(len(installed["changed"]), 6)
         removed = self.run_mod(apply=True, uninstall=True)
-        self.assertEqual(len(removed["changed"]), 5)
-        for i in range(6, 11):
+        self.assertEqual(len(removed["changed"]), 6)
+        for i in range(6, 12):
             name = f"pak{i:02}_dir.vpk"
             self.assertFalse((self.addons / name).exists())
             self.assertEqual((Path(removed["backup"]) / name).read_bytes(), (self.repo / "packages" / name).read_bytes())
@@ -131,7 +131,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(result["changed"], [])
 
     def test_corrupt_distribution_refused(self):
-        (self.repo / "packages" / "pak10_dir.vpk").write_bytes(b"tamper")
+        (self.repo / "packages" / "pak11_dir.vpk").write_bytes(b"tamper")
         with self.assertRaises(RuntimeError): self.run_mod(apply=True)
         self.assertFalse((self.addons / "pak06_dir.vpk").exists())
 
@@ -200,7 +200,7 @@ class InstallTests(unittest.TestCase):
         original = b'GameInfo { FileSystem { SearchPaths { Game citadel/addons Game citadel Game core } } }'
         (self.game / "gameinfo.gi").write_bytes(original)
         result = self.run_mod(apply=True, uninstall=True)
-        self.assertEqual(len(result["changed"]), 5)
+        self.assertEqual(len(result["changed"]), 6)
         self.assert_base_routes((self.game / "gameinfo.gi").read_bytes())
         self.assertEqual((Path(result["backup"]) / "gameinfo.gi").read_bytes(), original)
 
@@ -316,7 +316,7 @@ class InstallTests(unittest.TestCase):
 
     def test_launch_refuses_changed_package_without_starting(self):
         self.run_mod(apply=True)
-        (self.addons / "pak10_dir.vpk").write_bytes(b"different mod")
+        (self.addons / "pak11_dir.vpk").write_bytes(b"different mod")
         with patch.object(m.os, "startfile", create=True) as opened:
             with self.assertRaises(RuntimeError): self.launch(apply=True)
         opened.assert_not_called()

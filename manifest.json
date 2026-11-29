@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "version": "2026.10.31-v27",
+  "version": "2026.11.29-v28",
   "platform": "Windows",
   "packages": [
     {
       "file": "pak06_dir.vpk",
       "component": "Item icons",
-      "description": "154 mapped definitions; 228 textures; 19 native icons retained",
-      "revision": "v27: revised item sources, diagonal composites and health/resistance theft badges",
-      "bytes": 11134178,
-      "sha256": "bea39213bc288840a6bb78743ac5eff809b265ff4c78c91bfc425d98e4f260d4"
+      "description": "154 mapped definitions; 228 textures; 19 native icons retained; active-slot HUD framing",
+      "revision": "v28: V27 item icons plus active-slot HUD icon cover scaling (hud_ability_icon_active.vxml_c)",
+      "bytes": 11138010,
+      "sha256": "985c40d7b4a25f94e0d1d754b4424a6a076b1ad0a56fc8de0a77f0a9e820a1e4"
     },
     {
       "file": "pak07_dir.vpk",
@@ -31,9 +31,9 @@
       "file": "pak09_dir.vpk",
       "component": "Shiva and barrier bindings",
       "description": "Cold Front wave, red Arctic Blast/Frostbite and passive barrier visual bindings",
-      "revision": "Seven public visual bindings rebased on Deadlock client6833; no Shura state marker",
-      "bytes": 5878789,
-      "sha256": "19a77e070e9428fa32ef3f3f820904bb226a0389fac9d7171d071f6cd29ebc60"
+      "revision": "Seven public visual bindings rebased on Deadlock client6882 (build 26986979); no Shura state marker",
+      "bytes": 5881069,
+      "sha256": "629cf566ff3b6d4c616738df2f58e40d1803e8e41450ee6a9952923b9e8360b7"
     },
     {
       "file": "pak10_dir.vpk",
@@ -42,24 +42,33 @@
       "revision": "v5",
       "bytes": 1223534,
       "sha256": "b35e775f52e12a101780bad4af54316cc78b1192505b55113d35415f045be69e"
+    },
+    {
+      "file": "pak11_dir.vpk",
+      "component": "BKB, Ghost Scepter and Blade Mail (first pass)",
+      "description": "Early pass of Black King Bar (Unstoppable), Ghost Scepter (Metal Skin) and Blade Mail (Return Fire)",
+      "revision": "v1 (WIP): 24 particle, material and texture resources; no abilities.vdata_c",
+      "bytes": 2684506,
+      "sha256": "dc9ced897c95df71db888953887622cdc342690469c325bdc6af1e9678234c40"
     }
   ],
   "notes": [
     "154 mapped definitions; 19 native icons retained. Counts include upgrades and mode-specific entries.",
     "Dota artwork; the displayed item stats and prices remain Deadlock's. Component colors follow individual Deadlock bonuses.",
-    "Counterspell, Refresher, Cold Front/Arctic Blast/Frostbite and Pavise barriers. No hero skins or voices.",
+    "Counterspell, Refresher, Cold Front/Arctic Blast/Frostbite, Pavise barriers, and a first pass of Black King Bar (Unstoppable), Ghost Scepter (Metal Skin) and Blade Mail (Return Fire). No hero skins or voices.",
+    "Active-item HUD slots use stretch-to-cover-preserve-aspect so square Dota icons fill the circular slot.",
     "The Python installer checks the native ability file; manual installation and mod managers do not run that check.",
-    "Owner checked the V27 shop icons and supplied the four price-tier screenshots. Existing effect visuals are unchanged; no BKB, Ghost or Blade Mail effect is added."
+    "V27 shop icons were checked by the owner (four price-tier screenshots). The combined V28 build (rebased client6882 abilities, active-slot layout and pak11 first-pass effects) passed offline checks; standalone gameplay verification on client6882 is not recorded yet."
   ],
-  "source_steam_build_id": "26335443",
+  "source_steam_build_id": "26986979",
   "compatibility_checks": {
     "scripts/abilities.vdata_c": {
-      "sha256": "e7628b533d1d3e86009b106f9bd2472b7de7117b22f737c82b1c344412f48de0",
+      "sha256": "be93e431edaaf9f9c7657260227c7597cdfa803ddda7147dbee3cd69d3d6168e",
       "matched_stock_build_ids": [
-        "26335443"
+        "26986979"
       ],
       "scope": "Stock ability resource equality only; not full runtime acceptance."
     }
   },
-  "verified_stock_build_id": "26335443"
+  "verified_stock_build_id": "26986979"
 }
